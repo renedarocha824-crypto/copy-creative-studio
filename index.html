@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f6f5f1">
+  <meta name="description" content="Crie briefings e prompts de marketing para usar no ChatGPT, sem API ou integração paga.">
+  <title>Copy & Creative Studio</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#inicio" aria-label="Copy & Creative Studio, início">
+      <span class="brand-mark" aria-hidden="true">✳</span>
+      <span>copy<span class="brand-light">&</span>creative</span>
+    </a>
+    <span class="local-badge"><span class="status-dot"></span> Privado no seu dispositivo</span>
+  </header>
+
+  <main class="layout" id="inicio">
+    <section class="intro">
+      <p class="eyebrow">SEU ESTÚDIO DE MARKETING</p>
+      <h1>Boas ideias.<br><span>Prontas para vender.</span></h1>
+      <p class="intro-copy">Organize sua oferta e crie prompts sob medida para páginas de vendas e anúncios. Depois, leve o prompt ao ChatGPT — sem API, sem integração paga.</p>
+      <div class="steps" aria-label="Como funciona">
+        <span><b>1</b> Conte sobre sua oferta</span><span class="step-arrow">→</span>
+        <span><b>2</b> Gere seu prompt</span><span class="step-arrow">→</span>
+        <span><b>3</b> Use no ChatGPT</span>
+      </div>
+    </section>
+
+    <section class="studio-grid" aria-label="Criador de conteúdo">
+      <div class="form-card">
+        <div class="card-heading">
+          <div><p class="eyebrow">NOVO PROJETO</p><h2>Vamos começar</h2></div>
+          <span class="sparkle" aria-hidden="true">✦</span>
+        </div>
+
+        <form id="brief-form">
+          <fieldset class="mode-fieldset">
+            <legend>O que vamos criar?</legend>
+            <div class="mode-options">
+              <label class="mode-option"><input type="radio" name="format" value="sales" checked><span class="mode-icon">↗</span><span><strong>Página de vendas</strong><small>Copy completa, seção por seção</small></span><span class="radio-mark"></span></label>
+              <label class="mode-option"><input type="radio" name="format" value="ads"><span class="mode-icon">▧</span><span><strong>Criativos para anúncios</strong><small>Ideias, hooks e textos para ads</small></span><span class="radio-mark"></span></label>
+              <label class="mode-option"><input type="radio" name="format" value="social"><span class="mode-icon">◉</span><span><strong>Conteúdo para redes sociais</strong><small>Posts e roteiros curtos</small></span><span class="radio-mark"></span></label>
+            </div>
+          </fieldset>
+
+          <div class="field-grid">
+            <label class="field full"><span>Nome do produto ou serviço <i>*</i></span><input name="product" required maxlength="100" placeholder="Ex.: Método Inglês sem Travar"></label>
+            <label class="field full"><span>O que você oferece? <i>*</i></span><textarea name="offer" required maxlength="600" rows="3" placeholder="Explique o produto, como funciona e o que está incluído."></textarea></label>
+            <label class="field"><span>Para quem é? <i>*</i></span><input name="audience" required maxlength="240" placeholder="Ex.: adultos iniciantes"></label>
+            <label class="field"><span>Preço ou condição</span><input name="price" maxlength="120" placeholder="Ex.: R$ 197 ou 12x"></label>
+            <label class="field full"><span>Principal benefício</span><input name="benefit" maxlength="240" placeholder="Qual resultado real a pessoa pode alcançar?"></label>
+            <label class="field full"><span>Diferenciais, provas ou detalhes</span><textarea name="proof" maxlength="500" rows="2" placeholder="Depoimentos autorizados, garantia, bônus, diferenciais... Não inventaremos provas."></textarea></label>
+            <label class="field"><span>Tom de voz</span><select name="tone"><option>Persuasivo e humano</option><option>Amigável e descontraído</option><option>Direto e objetivo</option><option>Elegante e premium</option><option>Educativo e acolhedor</option></select></label>
+            <label class="field"><span>Canal principal</span><select name="channel"><option>Instagram e Facebook</option><option>Meta Ads</option><option>Google Ads</option><option>TikTok</option><option>WhatsApp</option><option>Site / e-mail</option><option>Outro canal</option></select></label>
+          </div>
+          <button class="primary-button generate-button" type="submit"><span>✦</span> Gerar meu prompt <span class="button-arrow">→</span></button>
+          <p class="privacy-note">Seus projetos ficam salvos apenas neste navegador.</p>
+        </form>
+      </div>
+
+      <aside class="output-column">
+        <div class="result-card" id="result-card" aria-live="polite">
+          <div class="result-empty" id="empty-state">
+            <div class="empty-art" aria-hidden="true"><span>✳</span><i>✦</i></div>
+            <p class="eyebrow">SEU PRÓXIMO PASSO</p>
+            <h2>Seu prompt vai<br>aparecer aqui.</h2>
+            <p>Preencha o briefing e toque em <strong>Gerar meu prompt</strong>. Você poderá copiar o texto e colar no ChatGPT.</p>
+            <div class="chatgpt-hint"><span class="chat-icon">✳</span><span><strong>Feito para trabalhar com o ChatGPT</strong><small>Você controla a conversa e pode pedir ajustes.</small></span></div>
+          </div>
+          <div class="result-content hidden" id="result-content">
+            <div class="result-header"><div><p class="eyebrow">PROMPT PRONTO</p><h2 id="result-title">Seu prompt</h2></div><button id="copy-button" class="icon-button" type="button" aria-label="Copiar prompt" title="Copiar prompt">▢</button></div>
+            <p class="result-subtitle">Copie, abra o ChatGPT e cole em uma nova conversa.</p>
+            <textarea id="prompt-output" readonly aria-label="Prompt gerado"></textarea>
+            <button id="copy-full-button" class="primary-button" type="button">Copiar prompt <span class="button-arrow">→</span></button>
+            <p class="copy-feedback" id="copy-feedback" role="status"></p>
+            <button class="text-button" id="new-project-button" type="button">＋ Criar outro projeto</button>
+          </div>
+        </div>
+
+        <div class="saved-card">
+          <div class="saved-heading"><div><span class="saved-icon">◷</span><h3>Seus projetos</h3></div><button id="clear-projects" class="clear-button hidden" type="button">Limpar</button></div>
+          <div id="project-list" class="project-list"><p class="no-projects">Seus projetos salvos aparecerão aqui.</p></div>
+        </div>
+      </aside>
+    </section>
+    <footer><span>✳ Copy & Creative Studio</span><span>Feito para dar forma às suas ideias.</span></footer>
+  </main>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
